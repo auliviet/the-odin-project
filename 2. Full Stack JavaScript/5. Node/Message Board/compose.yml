@@ -1,0 +1,13 @@
+name: message-board
+
+services:
+  message-board:
+    build:
+      context: .
+    ports:
+      - "${PORT:-3000}:3000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
