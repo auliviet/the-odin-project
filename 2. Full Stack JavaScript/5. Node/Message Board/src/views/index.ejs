@@ -5,8 +5,10 @@
 <div class="postWrapper">
   <ul class="postList">
    <% messages.forEach(message => { %>
-    <%- include("components/message", {message}) %>
-   <% }); %>
+    <% const user = users.find(user => user.id === message.userId) %>
+    <% if (user) { %>
+       <%- include("components/message", {message, user}) %>
+   <% }}); %>
   </ul>
 </div>
 

@@ -6,13 +6,13 @@
 
 <form method="post" action="/new">
   <label>
-    Author:
-    <input type="text" name="user">
+    User:
+    <input type="text" name="name" value="<%= body.name %>">
   </label>
 
   <label>
     Message:
-    <textarea name="text"></textarea>
+    <textarea name="message"><%= body.message %></textarea>
   </label>
 
   <button type="submit">Send</button>

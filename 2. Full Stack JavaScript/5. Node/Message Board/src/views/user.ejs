@@ -1,11 +1,25 @@
-<%- include("components/header", {title: `${user}'s posts`}) %>
+<%- include("components/header", {title: `${user.name}'s messages`}) %>
 
-<h1><%= user %>'s messages:</h1>
+<header>
+  <h1><%= user.name %>'s messages:</h1>
+  <div>
+    <a href="<%= user.id %>/edit">(edit)</a>
+    <form action="<%= user.id %>/delete" method="post" style="display: inline;">
+      <button 
+        type="submit" 
+        class="delete"
+        onclick="return confirm('Are you sure you want to delete this user?')"
+        >
+          (delete)
+        </button>
+    </form>
+  </div>
+</header>
 
 <div class="postWrapper">
   <ul class="postList">
    <% messages.forEach(message => { %>
-    <%- include("components/message", {message}) %>
+    <%- include("components/message", {message, user}) %>
    <% }); %>
   </ul>
 </div>

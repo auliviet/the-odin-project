@@ -4,10 +4,10 @@
 
 <div class="postWrapper">
    <ul class="postList">
-    <% Object.entries(users).forEach(user => { %>
+    <% users.forEach(user => { %>
        <li class="post">
-         <span class="user"><a href="/users/<%= user[0] %>"><%= user[0] %></a>:</span>
-         <%= user[1] %> messages
+         <span class="user"><a href="/users/<%= user.id %>"><%= user.name %></a>:</span>
+         <%= user.messagesCount %> messages
       </li>
     <% }); %>
    </ul>

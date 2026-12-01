@@ -1,38 +1,49 @@
 export class DB {
+  static users = [
+    {
+      id: "f727",
+      name: "Amando",
+    },
+    {
+      id: "dedf",
+      name: "Charles",
+    },
+  ];
+
   static messages = [
     {
       text: "Hi there!",
-      user: "Amando",
+      userId: "f727",
       added: new Date(),
     },
     {
       text: "Hello World!",
-      user: "Charles",
+      userId: "dedf",
       added: new Date(),
     },
     {
       text: "How are you?",
-      user: "Amando",
+      userId: "f727",
       added: new Date(),
     },
     {
       text: "Good thanks!",
-      user: "Charles",
+      userId: "dedf",
       added: new Date(),
     },
     {
       text: "And you?",
-      user: "Charles",
+      userId: "dedf",
       added: new Date(),
     },
     {
       text: "Not too bad",
-      user: "Amando",
+      userId: "f727",
       added: new Date(),
     },
     {
       text: "Great!",
-      user: "Charles",
+      userId: "dedf",
       added: new Date(),
     },
   ];
@@ -41,21 +52,47 @@ export class DB {
     return this.messages;
   }
 
-  static async getAllUsers() {
-    const users: Record<string, number> = {};
+  static async getMessagesFromUser(id: string) {
+    return this.messages.filter((message) => message.userId === id);
+  }
 
-    this.messages.forEach((message) => {
-      users[message.user] = (users[message.user] ?? 0) + 1;
-    });
+  static async addMessage(text: string, name: string) {
+    let userId = this.users.find((user) => user.name === name)?.id;
+
+    if (!userId) {
+      userId = crypto.randomUUID().slice(0, 4);
+
+      this.users.push({
+        id: userId,
+        name: name,
+      });
+    }
+
+    this.messages.push({ text, userId, added: new Date() });
+  }
+
+  static async getAllUsers() {
+    const users = this.users.map((user) => ({
+      name: user.name,
+      id: user.id,
+      messagesCount: this.messages.filter((elem) => elem.userId === user.id)
+        .length,
+    }));
 
     return users;
   }
 
-  static async getUser(user: string) {
-    return this.messages.filter((message) => message.user === user);
+  static async getUser(id: string) {
+    return this.users.find((user) => user.id === id);
   }
 
-  static async postMessage(text: string, user: string) {
-    this.messages.push({ text, user, added: new Date() });
+  static async editUser(id: string, name: string) {
+    const index = this.users.findIndex((user) => user.id === id);
+    this.users[index].name = name;
+  }
+
+  static async deleteUser(id: string) {
+    const index = this.users.findIndex((user) => user.id === id);
+    this.users.splice(index, 1);
   }
 }

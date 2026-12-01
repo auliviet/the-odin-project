@@ -1,0 +1,17 @@
+<%- include("components/header", {title: `Edit ${user.name}`}) %>
+
+<h1>Edit <%= user.name %>:</h1>
+
+<%- include("components/formErrors") %>
+
+<form method="post" action="edit">
+  <label>
+    Username:
+    <input type="text" name="name" value="<%= user.name %>">
+  </label>
+
+
+  <button type="submit">Send</button>
+</form>
+
+<%- include("components/footer") %>

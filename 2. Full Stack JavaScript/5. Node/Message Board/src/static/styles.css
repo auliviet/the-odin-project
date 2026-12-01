@@ -19,6 +19,7 @@ main {
   height: 100%;
   max-width: 768px;
   margin: auto;
+  padding: 1rem;
   overflow: hidden;
 }
 
@@ -27,48 +28,62 @@ nav {
   margin-bottom: 2rem;
   background-color: gainsboro;
 
-  ul {
+  div {
     display: flex;
     flex-flow: row;
     justify-content: space-between;
     align-items: center;
-    list-style: none;
     max-width: 768px;
     margin: auto;
 
-    a {
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
       text-decoration: none;
-      color: dimgray;
+      color: royalblue;
 
       &:hover {
-        color: black;
+        color: midnightblue;
       }
+    }
 
-      .logo {
-        font-size: 1.5rem;
-        font-weight: bold;
-        text-transform: uppercase;
+    ul {
+      display: flex;
+      flex-flow: row;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+
+      a {
         color: royalblue;
 
         &:hover {
           color: midnightblue;
         }
-      }
 
-      .button {
-        display: inline-block;
-        line-height: 2rem;
-        padding: 0 1rem;
-        background-color: royalblue;
-        color: white;
-        border-radius: 1rem;
+        .button {
+          display: inline-block;
+          line-height: 2rem;
+          padding: 0 1rem;
+          background-color: royalblue;
+          color: white;
+          border-radius: 1rem;
 
-        &:hover {
-          background-color: midnightblue;
+          &:hover {
+            background-color: midnightblue;
+          }
         }
       }
     }
   }
+}
+
+header {
+  display: flex;
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 h1 {
@@ -138,11 +153,15 @@ form {
 
     input {
       height: 2rem;
+      padding: 0 1rem;
     }
+
     textarea {
       resize: none;
       field-sizing: content;
       min-height: 2rem;
+      line-height: 2rem;
+      padding: 0 1rem;
     }
   }
 
@@ -161,6 +180,29 @@ form {
       background-color: midnightblue;
       cursor: pointer;
     }
+
+    &.delete {
+      background-color: transparent;
+      font-size: 1rem;
+      color: red;
+
+      &:hover {
+        color: darkred;
+      }
+    }
+  }
+}
+
+.formErrors {
+  background-color: lightpink;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2rem;
+  border: 1px solid darkred;
+  border-radius: 4px;
+
+  ul {
+    list-style: none;
+    color: darkred;
   }
 }
 
