@@ -12,6 +12,25 @@ export const validateUser = [
     .withMessage("Username must contains only numbers and letters.")
     .isLength({ max: 12 })
     .withMessage("Username must be under 12 characters."),
+  body("email")
+    .trim()
+    .optional({ values: "falsy" })
+    .isEmail()
+    .withMessage("Email must be a valid format (e.g. username@domain.tld)."),
+  body("age")
+    .trim()
+    .optional({ values: "falsy" })
+    .isInt()
+    .withMessage("Age must be a number.")
+    .isInt({ min: 18 })
+    .withMessage("Age must greater than 18.")
+    .isInt({ max: 120 })
+    .withMessage("Age must be less than 120."),
+  body("bio")
+    .trim()
+    .optional({ values: "falsy" })
+    .isLength({ max: 200 })
+    .withMessage("Bio must be under 200 characters."),
 ];
 
 export async function getAllUsers(req: Request, res: Response) {
@@ -56,14 +75,19 @@ export const postUserForm = [
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).render("userForm", {
-        user: { name: req.body.name },
+        user: {
+          name: req.body.name,
+          email: req.body.email,
+          age: req.body.age,
+          bio: req.body.bio,
+        },
         errors: errors.array(),
       });
     }
 
-    const { name } = matchedData(req);
+    const { name, email, age, bio } = matchedData(req);
 
-    DB.editUser(userId, name);
+    DB.editUser(userId, { name, email, age, bio });
     res.redirect(`/users/${userId}`);
   },
 ];

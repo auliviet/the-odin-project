@@ -1,12 +1,26 @@
+interface User {
+  id: string;
+  name: string;
+  email?: string;
+  age?: number;
+  bio?: string;
+}
+
 export class DB {
-  static users = [
+  static users: User[] = [
     {
       id: "f727",
       name: "Amando",
+      email: "amand0@hotmail.com",
+      age: 32,
+      bio: "Dedicated gamer who lives for epic quests, speedruns, and late-night boss battles. Whether exploring open worlds or competing online, gaming isn't just a hobby.",
     },
     {
       id: "dedf",
       name: "Charles",
+      email: "carlito@hotmail.com",
+      age: 45,
+      bio: "Salsa dancer with rhythm in my soul. Passionate about the music, the moves, and the joy of every connection on the dance floor.",
     },
   ];
 
@@ -86,9 +100,12 @@ export class DB {
     return this.users.find((user) => user.id === id);
   }
 
-  static async editUser(id: string, name: string) {
+  static async editUser(id: string, { name, email, age, bio }: Partial<User>) {
     const index = this.users.findIndex((user) => user.id === id);
-    this.users[index].name = name;
+    this.users[index].name = name ?? "";
+    this.users[index].email = email;
+    this.users[index].age = age;
+    this.users[index].bio = bio;
   }
 
   static async deleteUser(id: string) {
