@@ -85,8 +85,14 @@ export class DB {
     this.messages.push({ text, userId, added: new Date() });
   }
 
-  static async getAllUsers() {
-    const users = this.users.map((user) => ({
+  static async getAllUsers(query: string = "") {
+    const filteredUsers = this.users.filter(
+      (user) =>
+        user.name.toLowerCase().includes(query?.toLowerCase()) ||
+        user.email?.toLowerCase().includes(query?.toLowerCase()),
+    );
+
+    const users = filteredUsers.map((user) => ({
       name: user.name,
       id: user.id,
       messagesCount: this.messages.filter((elem) => elem.userId === user.id)

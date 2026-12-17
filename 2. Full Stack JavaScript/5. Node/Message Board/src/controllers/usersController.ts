@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { DB } from "../models/db.ts";
 import { ErrorNotFound } from "../errors/customErrors.ts";
-import { body, matchedData, validationResult } from "express-validator";
+import { body, matchedData, query, validationResult } from "express-validator";
 
 export const validateUser = [
   body("name")
@@ -34,13 +34,15 @@ export const validateUser = [
 ];
 
 export async function getAllUsers(req: Request, res: Response) {
-  const users = await DB.getAllUsers();
+  const query = req.query.s?.toString();
+  const users = await DB.getAllUsers(query);
+  let error = "";
 
   if (!users || users.length === 0) {
-    throw new ErrorNotFound("No user found");
+    error = "No user found";
   }
 
-  res.render("users", { users });
+  res.render("users", { users, query, error });
 }
 
 export async function getUser(req: Request, res: Response) {

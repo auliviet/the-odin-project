@@ -5,7 +5,7 @@ import { body, matchedData, validationResult } from "express-validator";
 import { validateUser } from "./usersController.ts";
 
 const validateMessage = [
-  validateUser,
+  ...validateUser,
   body("message").trim().notEmpty().withMessage("Message cannot be empty."),
 ];
 

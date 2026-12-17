@@ -1,6 +1,17 @@
 <%- include("components/header", {title: "Users"}) %>
 
-<h1>Users</h1>
+<header class="usersHeader">
+   <h1>Users</h1>
+   
+   <form method="get" class="usersSearch">
+      <input type="text" name="s" value="<%= query %>"></input>
+      <button type="submit">search</button>
+   </form>
+</header>
+
+<% if (error) { %>
+   <div class="usersError"><h2><%= error %> </h2></div>
+<% } %>
 
 <div class="postWrapper">
    <ul class="postList">
